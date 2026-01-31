@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mom 💕</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e8eaf6, #e0f7fa);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 500px;
+  }
+  .heart {
+    font-size: 5rem;
+    animation: pulse 1.5s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  h1 {
+    font-size: 2.2rem;
+    color: #880e4f;
+    margin: 1rem 0 0.5rem;
+    font-weight: normal;
+    font-style: italic;
+  }
+  p {
+    font-size: 1.3rem;
+    color: #6a1b5a;
+    line-height: 1.8;
+    margin-top: 1rem;
+  }
+  .flowers {
+    font-size: 2rem;
+    margin-top: 1.5rem;
+    letter-spacing: 0.5rem;
+  }
+  .sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 105, 180, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 4s ease-in infinite;
+  }
+  @keyframes float {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-120px) scale(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="heart">💖</div>
+  <h1>I love you, Mom</h1>
+  <p>
+    You mean the world to me.<br>
+    Thank you for everything you do.<br>
+    I'm so lucky to have you. 🤍
+  </p>
+  <div class="flowers">🌸 🌷 🌺 🌸</div>
+</div>
+<script>
+  setInterval(() => {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = 70 + Math.random() * 30 + 'vh';
+    s.style.width = s.style.height = (3 + Math.random() * 5) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 4000);
+  }, 300);
+</script>
+</body>
+</html>
