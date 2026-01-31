@@ -11,85 +11,153 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e8eaf6, #e0f7fa);
-    background-size: 400% 400%;
-    animation: gradientShift 8s ease infinite;
+    background: #1a0a0a;
     font-family: 'Georgia', serif;
     overflow: hidden;
   }
-  @keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+  .bg {
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(180,20,20,0.3), transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(0,120,50,0.25), transparent 60%),
+                radial-gradient(ellipse at 50% 80%, rgba(200,40,40,0.2), transparent 50%);
+    animation: bgPulse 6s ease-in-out infinite alternate;
+  }
+  @keyframes bgPulse {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
   }
   .container {
     text-align: center;
     padding: 2rem;
-    max-width: 500px;
+    max-width: 520px;
+    position: relative;
+    z-index: 2;
+  }
+  .heart-wrap {
+    position: relative;
+    display: inline-block;
   }
   .heart {
     font-size: 5rem;
-    animation: pulse 1.5s ease-in-out infinite;
+    animation: heartbeat 1.2s ease-in-out infinite;
     display: inline-block;
+    filter: drop-shadow(0 0 20px rgba(255,50,50,0.6));
   }
-  @keyframes pulse {
+  @keyframes heartbeat {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
+    15% { transform: scale(1.25); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+  }
+  .ring {
+    position: absolute;
+    inset: -20px;
+    border: 2px solid rgba(255,80,80,0.3);
+    border-radius: 50%;
+    animation: ringPulse 2s ease-out infinite;
+  }
+  .ring:nth-child(2) { animation-delay: 0.6s; }
+  .ring:nth-child(3) { animation-delay: 1.2s; }
+  @keyframes ringPulse {
+    0% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(2.2); opacity: 0; }
   }
   h1 {
-    font-size: 2.2rem;
-    color: #880e4f;
-    margin: 1rem 0 0.5rem;
+    font-size: 2.4rem;
+    color: #ff6b6b;
+    margin: 1.2rem 0 0.5rem;
     font-weight: normal;
     font-style: italic;
+    text-shadow: 0 0 30px rgba(255,80,80,0.5);
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    0% { text-shadow: 0 0 20px rgba(255,80,80,0.4); }
+    100% { text-shadow: 0 0 40px rgba(255,80,80,0.8), 0 0 80px rgba(255,50,50,0.3); }
   }
   p {
-    font-size: 1.3rem;
-    color: #6a1b5a;
-    line-height: 1.8;
+    font-size: 1.25rem;
+    color: #e0c4b0;
+    line-height: 1.9;
     margin-top: 1rem;
   }
   .flowers {
     font-size: 2rem;
     margin-top: 1.5rem;
     letter-spacing: 0.5rem;
+    animation: sway 3s ease-in-out infinite;
   }
-  .sparkle {
+  @keyframes sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  .particle {
     position: fixed;
-    width: 6px;
-    height: 6px;
-    background: rgba(255, 105, 180, 0.6);
     border-radius: 50%;
     pointer-events: none;
-    animation: float 4s ease-in infinite;
+    animation: rise 5s ease-in infinite;
   }
-  @keyframes float {
-    0% { opacity: 1; transform: translateY(0) scale(1); }
-    100% { opacity: 0; transform: translateY(-120px) scale(0); }
+  @keyframes rise {
+    0% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(-150px) scale(0) rotate(180deg); }
+  }
+  .star {
+    position: fixed;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
   }
 </style>
 </head>
 <body>
+<div class="bg"></div>
 <div class="container">
-  <div class="heart">💖</div>
+  <div class="heart-wrap">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="heart">❤️</div>
+  </div>
   <h1>I love you, Mom</h1>
   <p>
     You mean the world to me.<br>
     Thank you for everything you do.<br>
     I'm so lucky to have you. 🤍
   </p>
-  <div class="flowers">🌸 🌷 🌺 🌸</div>
+  <div class="flowers">🌹 🌿 🍀 🌹</div>
 </div>
 <script>
-  setInterval(() => {
-    const s = document.createElement('div');
-    s.className = 'sparkle';
-    s.style.left = Math.random() * 100 + 'vw';
-    s.style.top = 70 + Math.random() * 30 + 'vh';
-    s.style.width = s.style.height = (3 + Math.random() * 5) + 'px';
+  // Stars
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*100+'vh';
+    s.style.animationDelay=Math.random()*3+'s';
+    s.style.animationDuration=(1.5+Math.random()*2)+'s';
     document.body.appendChild(s);
-    setTimeout(() => s.remove(), 4000);
-  }, 300);
+  }
+  // Floating particles (red & green)
+  const colors=['rgba(255,60,60,0.7)','rgba(200,30,30,0.6)','rgba(50,180,80,0.6)','rgba(80,200,100,0.5)','rgba(255,215,0,0.5)'];
+  setInterval(()=>{
+    const p=document.createElement('div');
+    p.className='particle';
+    const size=4+Math.random()*8;
+    p.style.width=p.style.height=size+'px';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.boxShadow='0 0 '+(size*2)+'px '+p.style.background;
+    p.style.left=Math.random()*100+'vw';
+    p.style.top=60+Math.random()*40+'vh';
+    p.style.animationDuration=(3+Math.random()*4)+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),6000);
+  },200);
 </script>
 </body>
 </html>
